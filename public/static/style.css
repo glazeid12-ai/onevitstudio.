@@ -114,3 +114,143 @@ input::placeholder,textarea::placeholder { color:var(--soft); }
 .status.published { color:var(--paper); background:var(--ink); }
 .status.draft { color:var(--ink); background:rgba(20,33,61,.08); border-color:var(--line); }
 #about-image-preview,.logo-preview { background:var(--paper)!important; }
+
+/* HERO — artwork blends into the navy background.
+   The gallery, detail images and uploaded files are not modified. */
+.hero.shell {
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:2.5%;
+  padding-top:clamp(42px,4.8vw,76px);
+  padding-bottom:clamp(48px,5vw,80px);
+}
+.hero-content { position:relative; z-index:1; min-width:0; }
+.hero-image {
+  width:100%; min-width:0; min-height:0;
+  position:relative; isolation:isolate;
+  border:0; border-radius:0; box-shadow:none;
+  background:var(--ink);
+  aspect-ratio:2/1;
+  overflow:hidden;
+}
+.hero-image > img,.hero-image > .concept {
+  display:block; width:100%; height:100%;
+  border:0; border-radius:0; box-shadow:none;
+  object-fit:cover;
+}
+.hero-image > .concept { display:grid; }
+.hero-image::after {
+  content:""; position:absolute; inset:-1px;
+  pointer-events:none; z-index:1;
+  background:
+    linear-gradient(to right,
+      var(--ink) 0%,rgba(20,33,61,.96) 2%,rgba(20,33,61,.5) 9%,rgba(20,33,61,0) 20%,
+      rgba(20,33,61,0) 84%,rgba(20,33,61,.5) 94%,var(--ink) 100%),
+    linear-gradient(to bottom,
+      var(--ink) 0%,rgba(20,33,61,.55) 3%,rgba(20,33,61,0) 10%,
+      rgba(20,33,61,0) 77%,rgba(20,33,61,.35) 87%,var(--ink) 100%);
+}
+.hero-caption {
+  z-index:2;
+  bottom:3%; left:7%;
+  background:none; border:0; border-radius:0;
+  padding:0; color:var(--paper);
+  font-size:11px; letter-spacing:.12em;
+  text-shadow:0 1px 4px var(--ink);
+}
+@media(min-width:1001px) {
+  .hero-image { width:104%; margin-left:-1%; }
+}
+@media(max-width:690px) {
+  .hero.shell { grid-template-columns:minmax(0,1fr); gap:22px; padding:38px 4% 34px; }
+  .hero-image { width:100%; }
+  .hero-image::after {
+    background:
+      linear-gradient(to right,var(--ink) 0%,rgba(20,33,61,0) 9%,rgba(20,33,61,0) 91%,var(--ink) 100%),
+      linear-gradient(to bottom,var(--ink) 0%,rgba(20,33,61,0) 9%,rgba(20,33,61,0) 75%,var(--ink) 100%);
+  }
+  .hero-caption { left:5%; bottom:4%; font-size:10px; }
+}
+
+/* Lightweight, responsive micro-interactions — no external animation libraries. */
+@keyframes ov-enter {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes ov-image-enter {
+  from { opacity:.15; transform:translateX(18px) scale(.98); }
+  to { opacity:1; transform:translateX(0) scale(1); }
+}
+@keyframes ov-dialog-enter {
+  from { opacity:0; transform:translateY(18px) scale(.97); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes ov-backdrop-enter {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes ov-filter-select {
+  from { transform:scale(.94); opacity:.65; }
+  to { transform:scale(1); opacity:1; }
+}
+@keyframes ov-click-glow {
+  from { opacity:.5; transform:scale(.2); }
+  to { opacity:0; transform:scale(2.8); }
+}
+.hero-content { animation:ov-enter .65s cubic-bezier(.2,.75,.3,1) both; }
+.hero-image { animation:ov-image-enter .8s cubic-bezier(.2,.75,.3,1) both; }
+.button,.filter,.small-btn,.icon-btn,.social-link,.floating-wa,.sidebar nav button {
+  position:relative;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.button,.filter,.small-btn,.icon-btn,.social-link,.sidebar nav button { overflow:hidden; }
+.floating-wa { position:fixed; overflow:hidden; } 
+.button::after,.small-btn::after,.icon-btn::after,.social-link::after,.floating-wa::after {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at center,currentColor 0%,transparent 64%);
+  border-radius:inherit; pointer-events:none; opacity:0;
+}
+.button:active::after,.small-btn:active::after,.icon-btn:active::after,.social-link:active::after,.floating-wa:active::after {
+  animation:ov-click-glow .48s ease-out;
+}
+.button:active,.filter:active,.small-btn:active,.icon-btn:active,.social-link:active,.floating-wa:active,.sidebar nav button:active {
+  transform:scale(.96); box-shadow:inset 0 0 0 2px currentColor;
+  transition-duration:.08s;
+}
+.filter.active,.sidebar nav button.active { animation:ov-filter-select .26s ease-out both; }
+.project-card { transition:transform .24s ease; -webkit-tap-highlight-color:transparent; min-width:0; }
+.project-card .project-cover { transition:box-shadow .28s ease,border-color .28s ease,transform .28s ease; }
+.project-card .project-cover img,.project-card .project-cover .concept { transition:transform .42s cubic-bezier(.2,.75,.3,1); }
+.project-card:active { transform:scale(.975); transition-duration:.09s; }
+.project-card:focus-visible .project-cover { border-color:var(--ink); }
+@media(hover:hover) and (pointer:fine) {
+  .button:hover,.social-link:hover { transform:translateY(-3px); box-shadow:0 6px 18px rgba(20,33,61,.18); }
+  .hero-actions .button:hover,.contact .social-link:hover { box-shadow:0 6px 20px rgba(0,0,0,.22); }
+  .button:active,.social-link:active { transform:scale(.96); }
+  .project-card:hover .project-cover { box-shadow:0 10px 28px rgba(20,33,61,.22); border-color:rgba(20,33,61,.36); }
+  .project-card:hover .project-cover img,.project-card:hover .project-cover .concept { transform:scale(1.065); }
+  .project-card:hover .project-name { text-decoration:underline; text-underline-offset:4px; }
+  .floating-wa:hover { transform:translateY(-3px) scale(1.05); box-shadow:0 6px 20px rgba(20,33,61,.35); }
+  .floating-wa:active { transform:scale(.94); }
+  .small-btn:hover,.icon-btn:hover { transform:translateY(-1px); }
+  .small-btn:active,.icon-btn:active { transform:scale(.94); }
+}
+dialog[open] { animation:ov-dialog-enter .32s cubic-bezier(.2,.75,.3,1) both; }
+dialog[open]::backdrop { animation:ov-backdrop-enter .28s ease both; }
+dialog[open] .detail-content { animation:ov-enter .36s ease both; }
+/* Scroll-driven motion is progressive enhancement. Older browsers simply show content. */
+@supports (animation-timeline:view()) {
+  @keyframes ov-scroll-in {
+    from { opacity:.58; transform:translateY(13px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .portfolio .project-cover,.services .service-line,#about > div,#feedback > div,#feedback-form {
+    animation:ov-scroll-in linear both;
+    animation-timeline:view();
+    animation-range:entry 0% entry 85%;
+  }
+}
+/* Preserve accessibility for people who disable motion. */
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
