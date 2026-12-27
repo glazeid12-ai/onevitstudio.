@@ -481,3 +481,207 @@ dialog[open] .detail-content { animation:ov-enter .36s ease both; }
   .hero-slide,#hero-image .hero-slide > img,#hero-image .hero-slide > .concept,.hero-view-label,.hero-nav,.hero-track span { transition:none!important; }
   .ov-pointer-feedback { display:none; }
 }
+
+/* ONEVIT Studio Manager — a compact, admin-only workspace. */
+#admin.admin-layout {
+  --admin-surface:var(--paper);
+  --admin-border:rgba(20,33,61,.14);
+  --admin-muted:#5c6473;
+  grid-template-columns:220px minmax(0,1fr);
+  background:#e9e7de;
+}
+#admin .sidebar {
+  padding:22px 14px; gap:26px; background:var(--admin-surface);
+  border-right:1px solid var(--admin-border);
+}
+#admin .sidebar .brand { min-width:0; padding:0 4px; font-size:15px; letter-spacing:-.025em; gap:9px; }
+#admin .sidebar .brand img { width:34px; height:34px; border-radius:5px; }
+#admin .sidebar nav { gap:5px; }
+#admin .sidebar nav button {
+  min-height:43px; padding:11px 12px; border-radius:8px; font-size:14px;
+  line-height:1.35; color:var(--ink); font-weight:600;
+}
+#admin .sidebar nav button:not(.active):hover { background:rgba(20,33,61,.055); }
+#admin .sidebar nav button.active { background:var(--ink); color:var(--paper); }
+#admin .sidebar-bottom { gap:12px; }
+#admin .sidebar-bottom .button { min-height:42px; font-size:14px; }
+#admin .sidebar-bottom>a { text-decoration:underline; text-underline-offset:3px; }
+#admin .admin-main { padding:26px clamp(20px,3vw,44px) 34px; max-width:1480px; width:100%; margin:0 auto; min-width:0; align-self:start; }
+#admin .admin-top {
+  margin:0 0 23px; padding:0 0 16px; border-bottom:1px solid var(--admin-border);
+  align-items:center;
+}
+#admin .admin-top .eyebrow { display:none; }
+#admin .admin-top h1 { font-size:clamp(25px,3vw,35px); letter-spacing:-.055em; line-height:1.2; }
+#admin .admin-top .button { min-height:40px; padding:9px 15px; font-size:13px; white-space:nowrap; }
+#admin .panel {
+  background:var(--admin-surface); border:1px solid var(--admin-border);
+  padding:21px; border-radius:12px; min-width:0; box-shadow:0 3px 12px rgba(20,33,61,.025);
+}
+#admin .panel-title { margin-bottom:15px; }
+#admin .panel-title h2 { font-size:19px; letter-spacing:-.035em; }
+#admin .form-label { font-weight:650; font-size:14px; margin:0 0 17px; gap:7px; }
+#admin .form-label input,#admin .form-label textarea,#admin .form-label select,
+#admin .inline-form input,#admin .ov-admin-select,#admin .ov-admin-search {
+  border:1px solid rgba(20,33,61,.24); border-radius:7px;
+  background:rgba(255,255,255,.24); color:var(--ink); font-weight:400;
+  font-size:15px; min-width:0;
+}
+#admin .form-label input,#admin .form-label select,#admin .inline-form input,#admin .ov-admin-select { min-height:42px; padding:10px 12px; }
+#admin .form-label textarea { min-height:85px; padding:10px 12px; line-height:1.55; resize:vertical; }
+#admin .form-label input:focus,#admin .form-label textarea:focus,#admin .form-label select:focus,
+#admin .ov-admin-select:focus,#admin .ov-admin-search:focus-within,#admin .inline-form input:focus {
+  outline:2px solid rgba(20,33,61,.22); outline-offset:1px; border-color:var(--ink);
+}
+#admin .help { color:var(--admin-muted); font-size:12px; line-height:1.55; }
+#admin .button { border-radius:8px; min-height:42px; padding:10px 15px; font-size:14px; }
+#admin .primary { color:var(--paper); background:var(--ink); }
+#admin .primary:hover { background:#293652; }
+#admin .outline { color:var(--ink); background:transparent; border-color:rgba(20,33,61,.26); }
+#admin .small-btn { font-size:13px; border-radius:7px; min-height:35px; padding:8px 12px; }
+#admin button:disabled { opacity:.5; cursor:default; transform:none; }
+#admin #toast:not([hidden]) {
+  position:fixed; top:16px; right:20px; z-index:50; max-width:min(430px,calc(100% - 40px));
+  background:var(--paper); color:var(--ink); margin:0; font-size:14px;
+  border:1px solid var(--admin-border); border-left:4px solid var(--ink);
+  padding:13px 16px; box-shadow:0 6px 26px rgba(20,33,61,.16);
+}
+#admin #toast.error-state { border:1px solid rgba(20,33,61,.4); border-left:4px solid var(--ink); font-weight:700; }
+
+/* Projects: one simple toolbar and edit actions at the end of each row. */
+#admin .ov-admin-stats { gap:10px; margin-bottom:18px; }
+#admin .ov-admin-stats .stat { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:15px 18px; border-radius:10px; border:1px solid var(--admin-border); }
+#admin .ov-admin-stats .stat span { font-size:13px; color:var(--admin-muted); }
+#admin .ov-admin-stats .stat strong { margin:0; font-size:26px; line-height:1; }
+#admin .ov-work-toolbar { display:grid; grid-template-columns:minmax(140px,1fr) minmax(130px,175px) auto; gap:10px; margin-bottom:13px; align-items:center; }
+#admin .ov-admin-search { display:flex; align-items:center; gap:9px; padding:0 11px; min-height:42px; }
+#admin .ov-admin-search>span { font-size:26px; line-height:1; }
+#admin .ov-admin-search input { min-width:0; width:100%; border:0; background:none; color:var(--ink); outline:none; }
+#admin .ov-admin-select { width:100%; }
+#admin .work-row { grid-template-columns:112px minmax(0,1fr) auto; padding:12px 0; border-top:1px solid var(--admin-border); gap:14px; }
+#admin button.work-thumb { display:block; padding:0; width:100%; min-width:0; }
+#admin .work-thumb img { object-fit:cover; }
+#admin .ov-work-info { min-width:0; display:grid; gap:5px; }
+#admin .ov-work-title { text-align:left; padding:0; border:0; border-radius:0; background:transparent; color:var(--ink); font-weight:750; line-height:1.4; font-size:15px; overflow-wrap:anywhere; margin:0; }
+#admin .ov-work-title:hover { text-decoration:underline; text-underline-offset:3px; }
+#admin .work-row .project-meta { font-size:12px; gap:5px; flex-wrap:wrap; }
+#admin .work-row .work-actions { justify-content:end; }
+#admin .ov-edit-btn { background:var(--ink); color:var(--paper); }
+#admin .ov-edit-btn:hover { background:#293652; }
+
+/* Settings: a single form, divided into three tabs with persistent save controls. */
+#admin .ov-admin-form { display:grid; gap:14px; }
+#admin .ov-settings-form { max-width:1000px; }
+#admin .ov-settings-tabs {
+  display:flex; gap:5px; padding:5px; overflow-x:auto; align-items:center;
+  background:var(--admin-surface); border:1px solid var(--admin-border); border-radius:10px;
+}
+#admin .ov-settings-tab {
+  flex:1 0 auto; min-height:42px; padding:10px 14px; border-radius:6px;
+  background:transparent; color:var(--ink); font-weight:650; font-size:14px; white-space:nowrap;
+}
+#admin .ov-settings-tab[aria-selected=true] { background:var(--ink); color:var(--paper); }
+#admin .ov-settings-tab[aria-selected=false]:hover { background:rgba(20,33,61,.06); }
+#admin .ov-settings-panel { padding:24px; }
+#admin .ov-settings-pane { display:grid; gap:14px; width:100%; max-width:100%; }
+#admin .ov-settings-pane .form-label { margin:0; }
+#admin .ov-setting-media {
+  display:flex; align-items:center; gap:16px; padding:0 0 16px; border-bottom:1px solid var(--admin-border);
+}
+#admin .ov-setting-preview { width:100px; height:100px; flex:0 0 100px; display:grid; place-items:center; overflow:hidden; background:rgba(20,33,61,.045); border:1px solid var(--admin-border); border-radius:9px; }
+#admin .ov-setting-preview img { width:100%; height:100%; object-fit:contain; }
+#admin .ov-setting-preview .brandmark { width:53px; height:53px; font-size:36px; }
+#admin #about-image-preview.ov-setting-preview { width:160px; flex-basis:160px; height:92px; }
+#admin .ov-preview-empty { padding:8px; color:var(--admin-muted); text-align:center; font-size:12px; }
+#admin .ov-setting-media-info { min-width:0; display:grid; gap:6px; }
+#admin .ov-setting-media-info>strong { font-size:15px; }
+#admin .ov-setting-media-info .help { margin:0; }
+#admin .ov-setting-media-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:2px; }
+#admin .ov-setting-media-actions .button { min-height:35px; padding:7px 12px; font-size:13px; }
+#admin .ov-contact-group { display:grid; gap:12px; padding:0 0 16px; border-bottom:1px solid var(--admin-border); }
+#admin .ov-contact-group:last-child { border-bottom:0; padding-bottom:0; }
+#admin .ov-input-help { margin:-7px 0 0; }
+#admin .ov-switch-row { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:45px; border:1px solid var(--admin-border); border-radius:8px; padding:10px 13px; color:var(--ink); font-size:14px; }
+#admin .ov-switch-row .help { display:block; margin-top:3px; }
+#admin .ov-toggle {
+  appearance:none; -webkit-appearance:none; cursor:pointer; flex:0 0 40px; width:40px; height:23px; border:1px solid rgba(20,33,61,.3);
+  border-radius:20px; margin:0; background:rgba(20,33,61,.12); position:relative; transition:background .2s ease;
+}
+#admin .ov-toggle::before { content:""; position:absolute; width:17px; height:17px; top:2px; left:2px; background:var(--paper); border:1px solid rgba(20,33,61,.3); border-radius:50%; transition:transform .2s ease; }
+#admin .ov-toggle:checked { background:var(--ink); }
+#admin .ov-toggle:checked::before { transform:translateX(17px); border-color:var(--paper); }
+#admin .ov-toggle:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+#admin .ov-admin-savebar {
+  position:sticky; bottom:10px; z-index:4; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:var(--paper); border:1px solid var(--admin-border); border-radius:10px; padding:10px 12px;
+  box-shadow:0 -3px 18px rgba(20,33,61,.09); min-width:0;
+}
+#admin .ov-save-status { font-size:12px; color:var(--admin-muted); line-height:1.4; }
+#admin .ov-save-status.is-dirty { color:var(--ink); font-weight:700; }
+#admin .ov-save-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+#admin .ov-save-actions .button { white-space:nowrap; }
+
+/* Upload/editor: image previews, an explicit cover, and reordering buttons. */
+#admin .ov-editor-grid { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:start; gap:14px; }
+#admin .ov-upload-drop {
+  min-height:138px; gap:6px; padding:16px; border:1.5px dashed rgba(20,33,61,.35); background:rgba(20,33,61,.025); cursor:default;
+}
+#admin .ov-upload-drop.is-dragging { background:rgba(20,33,61,.12); border-color:var(--ink); }
+#admin .ov-upload-drop .button { background:var(--paper); margin-top:5px; }
+#admin .ov-editor-media .image-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:12px; }
+#admin .ov-editor-media .image-tile { border:1px solid var(--admin-border); aspect-ratio:auto; border-radius:8px; background:var(--paper); min-width:0; }
+#admin .ov-image-preview { aspect-ratio:2/1; overflow:hidden; background:rgba(20,33,61,.05); }
+#admin .ov-image-preview>img { width:100%; height:100%; object-fit:contain; }
+#admin .ov-image-preview>.concept { width:100%; height:100%; }
+#admin .ov-editor-media .image-actions { position:static; display:flex; align-items:center; gap:2px; padding:4px; background:var(--paper); border-top:1px solid var(--admin-border); min-width:0; }
+#admin .ov-editor-media .image-actions button { color:var(--ink); padding:6px 4px; font-size:13px; font-weight:700; border-radius:5px; line-height:1.15; min-height:29px; }
+#admin .ov-editor-media .image-actions button:hover:not(:disabled) { background:rgba(20,33,61,.1); }
+#admin .ov-editor-media .image-actions .ov-cover-action { flex:1; min-width:0; text-align:left; font-size:11px; overflow-wrap:anywhere; }
+#admin .ov-editor-media .image-actions .ov-cover-action:disabled { opacity:1; color:var(--ink); }
+#admin .ov-gallery-help { margin:10px 0 0; }
+
+@media(max-width:1080px) {
+  #admin.admin-layout { grid-template-columns:195px minmax(0,1fr); }
+  #admin .admin-main { padding:22px 18px; }
+  #admin .ov-editor-grid { grid-template-columns:1fr; }
+  #admin .ov-editor-media .image-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #admin .work-row { grid-template-columns:88px minmax(0,1fr) auto; gap:10px; }
+  #admin .work-row .work-actions { grid-column:auto; }
+}
+@media(max-width:760px) {
+  #admin.admin-layout { display:block; min-height:100vh; }
+  #admin .sidebar { height:auto; width:100%; position:relative; padding:13px 14px; gap:12px; border-right:0; border-bottom:1px solid var(--admin-border); }
+  #admin .sidebar nav { display:flex; overflow-x:auto; gap:4px; padding:2px; }
+  #admin .sidebar nav button { white-space:nowrap; flex:0 0 auto; min-height:39px; font-size:13px; padding:9px 11px; }
+  #admin .sidebar-bottom { flex-direction:row; display:flex; align-items:center; justify-content:space-between; margin:0; }
+  #admin .sidebar-bottom .button { min-height:35px; padding:7px 12px; }
+  #admin .admin-main { padding:18px 13px 22px; }
+  #admin .admin-top { margin-bottom:15px; padding-bottom:12px; }
+  #admin .admin-top>a { display:none; }
+  #admin .panel,#admin .ov-settings-panel { padding:16px; }
+  #admin .ov-admin-stats .stat { flex-direction:column; align-items:flex-start; padding:11px; }
+  #admin .ov-admin-stats .stat strong { font-size:23px; }
+  #admin .ov-work-toolbar { grid-template-columns:1fr 1fr; }
+  #admin .ov-work-toolbar .ov-admin-search { grid-column:1/-1; }
+  #admin .work-row { grid-template-columns:80px minmax(0,1fr); gap:9px; }
+  #admin .work-row .work-actions { grid-column:2; justify-content:flex-start; }
+  #admin .ov-settings-tabs { gap:3px; padding:4px; }
+  #admin .ov-settings-tab { font-size:12px; padding:9px 10px; min-height:37px; }
+  #admin .ov-setting-media { gap:12px; }
+  #admin .ov-setting-preview { width:78px; height:78px; flex-basis:78px; }
+  #admin #about-image-preview.ov-setting-preview { width:105px; flex-basis:105px; height:75px; }
+  #admin .ov-admin-savebar { bottom:6px; flex-wrap:wrap; gap:8px; padding:9px; }
+  #admin .ov-save-actions { margin-left:auto; }
+  #admin .ov-editor-media .image-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #admin #toast:not([hidden]) { top:10px; right:10px; max-width:calc(100% - 20px); }
+}
+@media(max-width:380px) {
+  #admin .ov-settings-tab { padding:8px; }
+  #admin .ov-setting-media { align-items:flex-start; }
+  #admin .ov-save-actions { width:100%; }
+  #admin .ov-save-actions>.button { flex:1; padding-inline:8px; font-size:12px; }
+  #admin .ov-work-toolbar>.button { padding-inline:9px; font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #admin .ov-toggle,#admin .ov-toggle::before { transition:none; }
+}
